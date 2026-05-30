@@ -1,0 +1,64 @@
+# OS and editors
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/*
+!.vscode/settings.json
+*.swp
+*.swo
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+
+# Logs
+*.log
+logs/
+
+# Node and OpenAPI tooling
+node_modules/
+.npm/
+.yarn/
+.pnpm-store/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.openapi-generator/
+.openapi-generator-ignore
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+env/
+dist/
+*.egg-info/
+
+# Java and Gradle
+.gradle/
+**/build/
+out/
+target/
+
+# Go
+bin/
+*.test
+coverage.out
+
+# Generated service clients
+packages/python/shortener-client/
+src/analytics-service/generated/
+src/shortener-service/internal/generated/

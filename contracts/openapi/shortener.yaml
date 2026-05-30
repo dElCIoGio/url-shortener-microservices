@@ -1,0 +1,63 @@
+openapi: 3.0.3
+info:
+  title: Shortener Service API
+  version: 1.0.0
+paths:
+  /shorten:
+    post:
+      operationId: createShortUrl
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateShortUrlRequest"
+      responses:
+        "201":
+          description: Short URL created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ShortUrlResponse"
+
+  /{shortCode}:
+    get:
+      operationId: getShortUrl
+      parameters:
+        - name: shortCode
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Short URL details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ShortUrlResponse"
+
+components:
+  schemas:
+    CreateShortUrlRequest:
+      type: object
+      required:
+        - url
+      properties:
+        url:
+          type: string
+          format: uri
+        customCode:
+          type: string
+          nullable: true
+
+    ShortUrlResponse:
+      type: string
+
+
+    ShortUrlStatus:
+      type: string
+      enum:
+        - RESERVED
+        - ACTIVE
+        - DISABLED

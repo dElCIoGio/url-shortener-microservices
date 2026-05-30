@@ -1,0 +1,2 @@
+get-shortener:
+	npx @openapitools/openapi-generator-cli@2.13.5 generate -i ../../contracts/openapi/shortener.yaml -g java -o build/generated/openapi/shortener --additional-properties "apiPackage=com.github.delciogio.apigateway.infrastructure.generated.shortener_client.api,modelPackage=com.github.delciogio.apigateway.infrastructure.generated.shortener_client.model,invokerPackage=com.github.delciogio.apigateway.infrastructure.generated.shortener_client"
